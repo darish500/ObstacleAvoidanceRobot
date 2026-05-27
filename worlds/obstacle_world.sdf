@@ -1,0 +1,301 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="warehouse_world">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system"
+            name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.85 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>0 0 -1</direction>
+    </light>
+    <light type="point" name="light_aisle1">
+      <pose>0 4 4 0 0 0</pose>
+      <diffuse>0.8 0.8 0.7 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>10</range><linear>0.1</linear></attenuation>
+    </light>
+    <light type="point" name="light_aisle2">
+      <pose>0 -4 4 0 0 0</pose>
+      <diffuse>0.8 0.8 0.7 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>10</range><linear>0.1</linear></attenuation>
+    </light>
+
+    <!-- ── Ground ───────────────────────────────────────── -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material>
+            <ambient>0.45 0.45 0.45 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ══════════════════════════════════════════════════
+         OUTER WALLS  20m x 16m
+    ══════════════════════════════════════════════════════ -->
+    <model name="wall_north">
+      <static>true</static><pose>10 0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 16.6 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 16.6 4.0</size></box></geometry>
+          <material><ambient>0.55 0.52 0.48 1</ambient></material></visual>
+      </link></model>
+
+    <model name="wall_south_left">
+      <static>true</static><pose>-10 4.5 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 7.6 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 7.6 4.0</size></box></geometry>
+          <material><ambient>0.55 0.52 0.48 1</ambient></material></visual>
+      </link></model>
+
+    <model name="wall_south_right">
+      <static>true</static><pose>-10 -4.5 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 7.6 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 7.6 4.0</size></box></geometry>
+          <material><ambient>0.55 0.52 0.48 1</ambient></material></visual>
+      </link></model>
+
+    <model name="wall_south_header">
+      <static>true</static><pose>-10 0 3.5 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 1.4 1.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 1.4 1.0</size></box></geometry>
+          <material><ambient>0.55 0.52 0.48 1</ambient></material></visual>
+      </link></model>
+
+    <model name="wall_east">
+      <static>true</static><pose>0 -8 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>20.0 0.3 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>20.0 0.3 4.0</size></box></geometry>
+          <material><ambient>0.55 0.52 0.48 1</ambient></material></visual>
+      </link></model>
+
+    <model name="wall_west">
+      <static>true</static><pose>0 8 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>20.0 0.3 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>20.0 0.3 4.0</size></box></geometry>
+          <material><ambient>0.55 0.52 0.48 1</ambient></material></visual>
+      </link></model>
+
+    <!-- ══════════════════════════════════════════════════
+         SHELF ROWS
+    ══════════════════════════════════════════════════════ -->
+
+    <!-- ROW A  y=+5.5 (blue) -->
+    <model name="shelf_A1"><static>true</static><pose>-7.0 5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_A2"><static>true</static><pose>-4.2 5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_A3"><static>true</static><pose>-1.4 5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_A4"><static>true</static><pose>1.4 5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_A5"><static>true</static><pose>4.2 5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_A6"><static>true</static><pose>7.0 5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+
+    <!-- ROW B  y=+2.5 (brown) -->
+    <model name="shelf_B1"><static>true</static><pose>-7.0 2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_B2"><static>true</static><pose>-4.2 2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_B3"><static>true</static><pose>-1.4 2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_B4"><static>true</static><pose>1.4 2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_B5"><static>true</static><pose>4.2 2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_B6"><static>true</static><pose>7.0 2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+
+    <!-- ROW C  y=-2.5 (brown) -->
+    <model name="shelf_C1"><static>true</static><pose>-7.0 -2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_C2"><static>true</static><pose>-4.2 -2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_C3"><static>true</static><pose>-1.4 -2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_C4"><static>true</static><pose>1.4 -2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_C5"><static>true</static><pose>4.2 -2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+    <model name="shelf_C6"><static>true</static><pose>7.0 -2.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.45 0.28 0.12 1</ambient></material></visual></link></model>
+
+    <!-- ROW D  y=-5.5 (blue) -->
+    <model name="shelf_D1"><static>true</static><pose>-7.0 -5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_D2"><static>true</static><pose>-4.2 -5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_D3"><static>true</static><pose>-1.4 -5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_D4"><static>true</static><pose>1.4 -5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_D5"><static>true</static><pose>4.2 -5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+    <model name="shelf_D6"><static>true</static><pose>7.0 -5.5 0.9 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>2.4 0.5 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.4 0.5 1.8</size></box></geometry>
+          <material><ambient>0.25 0.35 0.55 1</ambient></material></visual></link></model>
+
+    <!-- ══════════════════════════════════════════════════
+         SUPPORT PILLARS
+    ══════════════════════════════════════════════════════ -->
+    <model name="pillar_1"><static>true</static><pose>-9.0 0.0 2.0 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>0.2 0.2 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 0.2 4.0</size></box></geometry>
+          <material><ambient>0.7 0.6 0.1 1</ambient></material></visual></link></model>
+    <model name="pillar_2"><static>true</static><pose>0.0 0.0 2.0 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>0.2 0.2 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 0.2 4.0</size></box></geometry>
+          <material><ambient>0.7 0.6 0.1 1</ambient></material></visual></link></model>
+    <model name="pillar_3"><static>true</static><pose>9.0 0.0 2.0 0 0 0</pose><link name="link">
+        <collision name="col"><geometry><box><size>0.2 0.2 4.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 0.2 4.0</size></box></geometry>
+          <material><ambient>0.7 0.6 0.1 1</ambient></material></visual></link></model>
+
+    <!-- ══════════════════════════════════════════════════
+         FLOOR OBSTACLES
+         All obstacles are FLAT (z = half their height)
+         and MOVED OFF the centre aisle (y=0 path) so
+         the robot can drive through without climbing.
+         Obstacles are beside the shelves in the side
+         aisles — the robot has to navigate around them.
+    ══════════════════════════════════════════════════════ -->
+
+    <!-- Box in left aisle -->
+    <model name="box_1"><static>true</static><pose>-3.0 4.0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.7 0.6 0.3 1</ambient></material></visual>
+      </link></model>
+
+    <!-- Box in right aisle -->
+    <model name="box_2"><static>true</static><pose>2.5 -4.0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.7 0.6 0.3 1</ambient></material></visual>
+      </link></model>
+
+    <!-- Crate in centre aisle — robot must go around it -->
+    <model name="crate_1"><static>true</static><pose>3.0 0.8 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.6 0.6 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.6 0.6 0.6</size></box></geometry>
+          <material><ambient>0.3 0.25 0.15 1</ambient></material></visual>
+      </link></model>
+
+    <!-- Trolley beside shelf end -->
+    <model name="trolley_1"><static>true</static><pose>6.5 4.0 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.8 0.5 0.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.8 0.5 0.8</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      </link></model>
+
+    <!-- Pallet 1 — in centre aisle, robot avoids it -->
+    <model name="pallet_1"><static>true</static><pose>-2.0 -0.8 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.0 0.8 0.1</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.0 0.8 0.1</size></box></geometry>
+          <material><ambient>0.55 0.38 0.18 1</ambient></material></visual>
+      </link></model>
+
+    <!-- Pallet 2 — MOVED to side aisle, flat on ground, robot never drives over it -->
+    <model name="pallet_2"><static>true</static><pose>5.0 4.0 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.2 0.8 0.1</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.2 0.8 0.1</size></box></geometry>
+          <material><ambient>0.55 0.38 0.18 1</ambient></material></visual>
+      </link></model>
+
+    <!-- Loading dock — flat platform near entrance, off centre -->
+    <model name="loading_dock"><static>true</static><pose>-8.5 3.5 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.5 2.0 0.2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.5 2.0 0.2</size></box></geometry>
+          <material><ambient>0.4 0.38 0.35 1</ambient></material></visual>
+      </link></model>
+
+  </world>
+</sdf>
